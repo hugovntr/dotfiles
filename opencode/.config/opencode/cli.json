@@ -5,13 +5,20 @@
     "mode": "dark"
   },
   "diffs": {
-    "wrap": "word"
+    "wrap": "word",
+    "view": "auto",
+    "tree": true,
+    "single": false
   },
   "session": {
-    "sidebar": "hide",
+    "sidebar": "auto",
     "scrollbar": true,
     "thinking": "show",
-    "verbosity": "medium"
+    "verbosity": "medium",
+    "image_preview": true,
+    "grouping": "auto",
+    "markdown": "rendered",
+    "tps": true
   },
   "animations": true,
   "attention": {
@@ -25,5 +32,28 @@
     "session.half.page.up": "ctrl+b",
     "session.half.page.down": "ctrl+f",
     "session.background": "<leader>b"
+  },
+  "tabs": {
+    "layout": "horizontal",
+    "mode": "auto",
+    "scope": "cwd",
+    "indicators": "status"
+  },
+  "prompt": {
+    "image_preview": true,
+    "paste": "compact",
+    "editor": true
+  },
+  "debug": {
+    "devtools": false
+  },
+  "scroll": {
+    "acceleration": false
+  },
+  "terminal": {
+    "copy": "select"
+  },
+  "experimental": {
+    "todo": true
   }
 }
