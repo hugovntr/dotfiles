@@ -6,7 +6,7 @@
   },
   "diffs": {
     "wrap": "word",
-    "view": "auto",
+    "view": "unified",
     "tree": true,
     "single": false
   },
@@ -16,9 +16,10 @@
     "thinking": "show",
     "verbosity": "medium",
     "image_preview": true,
-    "grouping": "auto",
+    "grouping": "none",
     "markdown": "rendered",
-    "tps": true
+    "tps": true,
+    "submit_scroll": "bottom"
   },
   "animations": true,
   "attention": {

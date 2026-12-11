@@ -1,0 +1,19 @@
+{
+  "name": "opencode-read-images-gui",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/server.ts",
+    "./rpc": "./src/rpc.ts",
+    "./tui": "./src/tui.tsx",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  },
+  "devDependencies": {
+    "solid-js": "^1.9.0",
+    "vite": "^7.0.0",
+    "vite-plugin-solid": "^2.11.0"
+  }
+}

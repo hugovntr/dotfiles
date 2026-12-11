@@ -2,6 +2,11 @@
   "$schema": "https://opencode.ai/config.json",
   "autoupdate": true,
 
+  "plugins": [
+    "file:///Users/hugo/.config/opencode/plugins/read-images-gui",
+    "opencode-mobile-notifications"
+  ],
+
   // Provider specific configurations
   "providers": {
 
@@ -20,6 +25,21 @@
             "output": ["text"]
           }
         }
+      }
+    }
+  },
+  "mcp": {
+    "rea": {
+      "type": "local",
+      "command": [
+        "/Users/hugo/.local/share/fnm/aliases/default/bin/node",
+        "/Users/hugo/.npm/_npx/af752b90495482d7/node_modules/.bin/rea",
+        "mcp"
+      ],
+      "enabled": true,
+      "environment": {
+        "GHIDRA_INSTALL_DIR": "/opt/homebrew/opt/ghidra/libexec",
+        "REA_JADX_MCP_JAR": "/Users/hugo/.local/share/rea/jadx-headless-mcp-0.8.0-all.jar"
       }
     }
   }
