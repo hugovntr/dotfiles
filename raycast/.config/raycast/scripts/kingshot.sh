@@ -35,6 +35,6 @@ end tell
 fi
 
 # Start the emulator detached from Raycast so Raycast doesn't hang waiting for it to close
-nohup "$EMULATOR" -avd "$AVD_NAME" -no-boot-anim -gpu host -no-metrics -ports "$PORTS" >/dev/null 2>&1 &
+nohup "$EMULATOR" -avd "$AVD_NAME" -no-boot-anim -gpu host -no-metrics -no-snapshot-load -no-snapshot-save -ports "$PORTS" >/dev/null 2>&1 &
 
 echo "Launching Kingshot ($AVD_NAME)..."
