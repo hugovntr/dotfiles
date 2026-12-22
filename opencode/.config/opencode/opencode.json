@@ -2,6 +2,9 @@
   "$schema": "https://opencode.ai/config.json",
   "autoupdate": true,
 
+  // Default for new sessions: the daily driver (Qwen4 Q3_K @ 512K + DFlash2).
+  "model": "local/beast/qwen4-35b-a3b-gsq-rco-q3_k",
+
   "plugins": [
     "file:///Users/hugo/.config/opencode/plugins/read-images-gui",
     "opencode-mobile-notifications"
@@ -17,13 +20,80 @@
         "baseURL": "http://the-beast:8080/v1"
       },
       "models": {
-        "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": {
-          "name": "Qwen3.8 Flash Next",
+        // Strata serves one preset at a time on :8080 and ignores the request's model field;
+        // pick the entry matching the loaded preset (its name is in the Strata TUI / web UI).
+        //
+        // "body" pins the model card's sampling so engine defaults can never swallow it.
+        // "settings.reasoningEffort" forces the thinking level on every request (the request's
+        // effort beats Strata's launch-config effort; invalid values are a 400):
+        //   Qwen4 family: none / off / low / medium / high / xhigh   (xhigh = the card's benchmark level)
+        //   NemoChonk:    none / off / low / medium / high / max
+        // Strata maps aliases per family (medium->high, max->xhigh on Qwen4, max on NemoChonk).
+        //
+        // "capabilities.reasoning" defines the effort choices the OpenCode UI offers (built as
+        // variants). A selected variant overrides the forced settings above; with no variant
+        // selected, the forced value applies. Levels listed are the distinct ones per family:
+        // Qwen4 low/high/xhigh, Flash-Next low/medium/xhigh ("high" == xhigh there),
+        // NemoChonk low/high/max; "toggle" adds a none variant (thinking off).
+
+        // ---- Qwen4 35B-A3B (arch qwen4exp_q4_lite): card thinking defaults 1.0 / 0.95 / 20 ----
+        "beast/qwen4-35b-a3b-gsq-rco-q3_k": {
+          "name": "Qwen4 35B A3B GSQ-RCO Q3_K",
+          "modelID": "qwen4-35b-a3b-gsq-rco-q3_k",
+          "settings": { "reasoningEffort": "xhigh" },
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],
-            "output": ["text"]
-          }
+            "output": ["text"],
+            "reasoning": { "supported": true, "toggle": true, "effort": ["low", "high", "xhigh"] }
+          },
+          "limit": { "context": 524288, "output": 32768 },
+          "body": { "temperature": 1.0, "top_p": 0.95, "top_k": 20 }
+        },
+        "beast/qwen4-35b-a3b-q6": {
+          "name": "Qwen4 35B-A3B Q6",
+          "modelID": "qwen4-35b-a3b-q6",
+          "settings": { "reasoningEffort": "xhigh" },
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": { "supported": true, "toggle": true, "effort": ["low", "high", "xhigh"] }
+          },
+          "limit": { "context": 262144, "output": 32768 },
+          "body": { "temperature": 1.0, "top_p": 0.95, "top_k": 20 }
+        },
+
+        // ---- Qwen3.8-Flash-Next "QFN" (arch qwen4exp): card thinking defaults 1.0 / 0.95 / 20.
+        // Note: Flash-Next's dialect maps "high" to xhigh (Qwen4's map keeps high as high).
+        "beast/qfn-iq3s": {
+          "name": "Qwen3.8 Flash Next",
+          "modelID": "iq3_s-232k",
+          "settings": { "reasoningEffort": "high" },
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": { "supported": true, "toggle": true, "effort": ["low", "medium", "xhigh"] }
+          },
+          "limit": { "context": 237568, "output": 32768 },
+          "body": { "temperature": 1.0, "top_p": 0.95, "top_k": 20 }
+        },
+
+        // ---- NemoChonk (arch nemochonk): card contract 1.0 / 1.0 / min_p 0.005.
+        // Penalties are refused by Strata (400) — never add them here.
+        "beast/nemochonk": {
+          "name": "NemoChonk — Nano 95B-A7B Ultra",
+          "modelID": "mistral-5-nano-ultra-dmtp5",
+          "settings": { "reasoningEffort": "high" },
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": { "supported": true, "toggle": true, "effort": ["low", "high", "max"] }
+          },
+          "limit": { "context": 131072, "output": 32768 },
+          "body": { "temperature": 1.0, "top_p": 1.0, "min_p": 0.005 }
         }
       }
     }
