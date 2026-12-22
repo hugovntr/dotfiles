@@ -1,7 +1,7 @@
 return {
-  settings = {
-    experimental = {
-      useFlatConfig = true,
-    },
-  },
+	settings = {
+		experimental = {
+			useFlatConfig = true,
+		},
+	},
 }

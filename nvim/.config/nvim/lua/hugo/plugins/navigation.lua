@@ -1,0 +1,11 @@
+-- Window navigation and resizing: mrjones2014/smart-splits.nvim.
+-- The keymaps using it live in keymaps.lua, required last so this setup runs
+-- first.
+--
+-- setup() is optional and the defaults are all we need; multiplexer backends
+-- are separate plugins and are not used here. Seamless tmux navigation comes
+-- from tmux-navigate instead: its plugin/tmux-navigate.vim is sourced by
+-- Neovim like any runtime plugin and encodes the directions the current
+-- window can move in into 'titlestring'; tmux reads that to decide whether
+-- to forward the navigation key into Neovim or move the tmux pane itself.
+require("smart-splits").setup({})

@@ -1,6 +1,7 @@
 return {
-  filetypes = { 'rust' },
-  settings = {
-    cargo = { allFeatures = true },
-  },
+	settings = {
+		["rust-analyzer"] = {
+			cargo = { allFeatures = true },
+		},
+	},
 }
