@@ -1,5 +1,5 @@
+-- roslyn.nvim supplies the server command, root detection and Razor support.
+-- Keep only the environment override from the previous configuration here.
 return {
-  filetypes = { 'cs' },
-  exe = vim.fs.joinpath(vim.fn.stdpath 'data', 'mason', 'bin', 'roslyn'),
-  cmd_env = { DOTNET_ROOT = '/opt/homebrew/opt/dotnet/libexec' },
+	cmd_env = { DOTNET_ROOT = "/opt/homebrew/opt/dotnet/libexec" },
 }

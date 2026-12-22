@@ -1,5 +1,5 @@
 return {
-  settings = {
-    showSuggestionsAsSnippets = true,
-  },
+	settings = {
+		showSuggestionsAsSnippets = true,
+	},
 }
