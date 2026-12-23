@@ -16,12 +16,6 @@
 --                dependency was missing from its node_modules -- an npm
 --                optional-deps quirk -- and has been re-installed there).
 --                Spec 5.1 says mason never auto-updates, so this stays put.
---   mdformat     the user's uv tool at ~/.local/bin/mdformat (gfm, footnote,
---                wikilink, alerts, frontmatter plugins included). Mason also
---                offers mdformat (pypi) but its installer drives the system
---                python3 (3.9 under zsh; mdformat needs >=3.10) and the
---                install never completes -- deliberately NOT added to
---                mason-tool-installer; the uv tool is the better binary.
 --   fish_indent  not in mason-registry; brew's fish is installed, so point
 --                at /opt/homebrew/bin/fish_indent (zsh can't see that dir).
 
@@ -44,7 +38,7 @@ require("conform").setup({
 		javascript = { "biome" },
 		javascriptreact = { "biome" },
 		json = { "biome" },
-		markdown = { "mdformat" },
+		markdown = { "biome" },
 		lua = { "stylua" },
 		sh = { "shfmt" },
 		bash = { "shfmt" },
@@ -67,7 +61,6 @@ require("conform").setup({
 
 	formatters = {
 		biome = { command = util.find_executable({ biome_native }, "biome") },
-		mdformat = { command = util.find_executable({ vim.fn.expand("~/.local/bin/mdformat") }, "mdformat") },
 		fish_indent = { command = util.find_executable({ "/opt/homebrew/bin/fish_indent" }, "fish_indent") },
 	},
 })
