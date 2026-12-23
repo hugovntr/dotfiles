@@ -1,0 +1,16 @@
+# GUI plugin manifest for OpenCode Desktop (Rune).
+# Loaded directly — no build step. See init.ts for the implementation.
+#
+# Capabilities:
+#  - server-rpc: full-resolution image fetch and Quick Look/Preview fallback
+#    via this plugin's server half (RPC id "read-images-gui").
+#  - embeds: the lightbox's "Open Tab" opens the file in the session's
+#    embedded browser pane. Without it the button falls back to the RPC.
+
+id = "read-images-gui"
+name = "Read Images"
+version = "2.0.0"
+contract = "1.22"
+description = "Lists and previews images read in the session, in a side panel"
+entry = "init.ts"
+capabilities = ["server-rpc", "embeds"]

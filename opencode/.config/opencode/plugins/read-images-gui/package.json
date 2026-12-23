@@ -6,7 +6,7 @@
     ".": "./src/server.ts",
     "./rpc": "./src/rpc.ts",
     "./tui": "./src/tui.tsx",
-    "./gui-experimental": "./dist/gui-experimental.cjs"
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "dependencies": {
     "@opencode/plugin": "latest"
