@@ -50,6 +50,12 @@ require("oil").setup({
 		relativenumber = false,
 		fillchars = "eob: ",
 	},
+
+	preview_win = {
+		disable_preview = function(filename)
+			return vim.fn.getfsize(filename) > 1024 * 1024 -- over 1 MiB
+		end,
+	},
 	-- renaming/moving files asks the LSP to update imports
 	-- (willRenameFiles), and the edits it produces are saved automatically
 	lsp_file_methods = {
